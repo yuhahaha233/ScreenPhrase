@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+  <title>ScreenPhrase｜字幕生词本</title>
+</head>
+<body>
+  <header><h1>ScreenPhrase｜字幕生词本</h1><p id="episode">正在读取视频…</p></header>
+  <main>
+    <button id="scan" class="primary">识别当前英文字幕</button>
+    <button id="open-book">打开完整生词本</button>
+    <p id="status" role="status">暂停在想查的台词处，再点击识别。</p>
+    <section id="result" hidden>
+      <label for="line">识别结果（可修改）</label>
+      <textarea id="line" rows="3" spellcheck="false"></textarea>
+      <button id="save">加入本集</button>
+    </section>
+    <h2>本集收录 <span id="count">0</span></h2>
+    <ul id="items"></ul>
+  </main>
+  <script src="video-page.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

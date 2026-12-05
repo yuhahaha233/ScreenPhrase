@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "ScreenPhrase｜字幕生词本",
+  "version": "0.9.4",
+  "icons": {"16": "icon-16.png", "48": "icon-48.png", "128": "icon-128.png"},
+  "description": "全屏识别或手动收录英文表达，自动生成中文释义。",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [{
+    "matches": ["https://www.bilibili.com/video/*", "https://www.youtube.com/*", "https://youtube.com/*", "https://v.qq.com/x/*", "https://www.iqiyi.com/v_*", "https://www.mgtv.com/b/*", "https://www.mgtv.com/h/*", "https://v.youku.com/v_show/*"],
+    "js": ["video-page.js", "content.js"],
+    "run_at": "document_idle"
+  }],
+  "action": { "default_title": "识别当前字幕", "default_popup": "popup.html", "default_icon": {"16": "icon-16.png", "32": "icon-32.png"} }
+}
