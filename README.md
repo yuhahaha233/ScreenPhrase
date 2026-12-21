@@ -1,12 +1,26 @@
 # ScreenPhrase｜字幕生词本
 
-看视频时，点击悬浮图标识别当前英文字幕，选中想收藏的单词或短语/句子，自动获取中文释义。也可以直接输入。词条按剧集或视频整理，英文和中文都能修改，可隐藏其中一列复习，并导出 CSV。
+看剧遇到 **call it a day**，点一下 **call**，再点 **day**。整段表达和中文释义就能存进这一集，复习时可以遮住答案。
+
+**[下载 ZIP](https://github.com/yuhahaha233/ScreenPhrase/archive/refs/heads/main.zip)** · [安装指南](#install) · [English](#english) · [反馈问题](https://github.com/yuhahaha233/ScreenPhrase/issues)
+
+适用于 **macOS + Chrome**，需要手动安装。字幕识别依赖本机 Swift 助手，使用时需保持终端运行。
+
+![从视频画面识别英文字幕，选择短语并查看本集生词本](demo.gif)
+
+*插件界面演示，使用模拟的字幕识别和翻译结果。*
+
+## 看完一集，怎么复习？
+
+打开「完整生词本」，按剧名和集数找到刚才的表达。隐藏中文，试着回忆意思。再隐藏英文，看自己能不能说出来。两列都能修改，也可以导出 CSV 备份。
 
 **目前支持：**macOS + Chrome；Bilibili、YouTube、腾讯视频、爱奇艺、芒果 TV、优酷的普通视频播放页。需要画面上显示英文字幕。插件目前尚未上架 Chrome 应用商店。
 
+<a id="install"></a>
+
 ## 安装（首次）
 
-1. 点击本仓库页面的 **Code → Download ZIP**，解压到一个以后不会随意移动的位置。
+1. 下载上方的 ZIP，解压到一个以后不会随意移动的位置。
 2. 打开 Mac 的「终端」，输入 `zsh `（末尾有一个空格），把解压文件夹中的 `start-helper.command` 拖入终端，按回车。首次运行会从 `ocr-helper.swift` 编译本机识别助手，需要 Mac 上可用的 Swift 编译器；如果提示找不到 `swiftc`，先运行 `xcode-select --install`。看到「本机字幕识别已启动」后，保持终端窗口打开。
 3. 在 Chrome 地址栏打开 `chrome://extensions`，开启右上角**开发者模式**，点击**加载未打包的扩展程序**，选择解压后的 `ScreenPhrase` 文件夹（里面应能看到 `manifest.json`）。
 4. 打开支持的视频页面并刷新，暂停在有英文字幕的画面，点击右上角的悬浮图标试用。首次使用 Chrome 可能会询问扩展权限。
@@ -36,3 +50,24 @@
 Chrome Manifest V3 扩展位于仓库根目录。`background.js` 负责截图裁剪及翻译，`content.js` 负责视频页浮窗，`book.js` 负责完整生词本，`ocr-helper.swift` 是仅监听本机回环地址的识别助手。无需 npm 或第三方构建工具。
 
 代码以 [MIT License](LICENSE) 发布。
+
+<a id="english"></a>
+
+## English
+
+**Save English phrases from visible subtitles and review them by episode.** ScreenPhrase is a Chrome extension for macOS with a Chinese interface and Chinese translations. The demo uses sample OCR and translation results.
+
+### Setup
+
+1. [Download the ZIP](https://github.com/yuhahaha233/ScreenPhrase/archive/refs/heads/main.zip) and extract it to a permanent folder.
+2. In Terminal, type `zsh ` followed by a space, drag in `start-helper.command` and press Return. If Swift is missing, run `xcode-select --install` first. Keep the helper running during OCR sessions. Restart it for each new session.
+3. Enable Developer mode at `chrome://extensions`, choose **Load unpacked** and select the folder containing `manifest.json`. Refresh the video page.
+4. Pause on an English subtitle and click the floating icon. Click one word or choose **短语/句子** and click the first and last words. Open **完整生词本** to edit entries, hide either column or export CSV.
+
+Standard video pages on YouTube, Bilibili, Tencent Video, iQIYI, Mango TV and Youku are supported. Windows, Shorts, live streams and embedded players are unsupported. Manual entry works without OCR.
+
+### Privacy and backup
+
+The helper processes a single frame locally using macOS Vision. The selected text and its surrounding subtitle are sent to MyMemory for translation. Translations may be inaccurate or unavailable. Vocabulary stays in the current Chrome profile. Export a CSV before moving or removing the extension. To update, replace files in place and reload the extension.
+
+[MIT License](LICENSE) · [Report a problem](https://github.com/yuhahaha233/ScreenPhrase/issues)
